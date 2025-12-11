@@ -13,13 +13,13 @@ import { WalletContextState } from '@solana/wallet-adapter-react';
 
 // Create a connection to the Solana blockchain
 export const getSolanaConnection = () => {
-  const network = (process.env.REACT_APP_SOLANA_NETWORK || 'devnet') as Cluster;
+  const network = (import.meta.env.VITE_SOLANA_NETWORK || 'devnet') as Cluster;
   return new Connection(clusterApiUrl(network), 'confirmed');
 };
 
 // Get the escrow program ID
 export const getEscrowProgramId = () => {
-  const programId = process.env.REACT_APP_ESCROW_PROGRAM_ID;
+  const programId = import.meta.env.VITE_ESCROW_PROGRAM_ID;
   if (!programId) {
     throw new Error('Escrow program ID not found in environment variables');
   }
