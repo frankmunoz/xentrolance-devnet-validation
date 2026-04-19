@@ -1,5 +1,10 @@
-const bs58 = require('bs58');
+const bs58Module = require('bs58');
 const { getSolanaConnection, isValidSolanaAddress } = require('../utils/solana');
+
+const bs58Decode =
+  bs58Module && typeof bs58Module.decode === 'function'
+    ? bs58Module.decode.bind(bs58Module)
+    : bs58Module?.default?.decode;
 
 const normalizeExpectedWallets = body => {
   const expected = [];
@@ -21,8 +26,9 @@ const normalizeExpectedWallets = body => {
 
 const isValidSignature = signature => {
   if (!signature || typeof signature !== 'string') return false;
+  if (typeof bs58Decode !== 'function') return false;
   try {
-    const decoded = bs58.decode(signature);
+    const decoded = bs58Decode(signature);
     return decoded.length === 64;
   } catch {
     return false;
