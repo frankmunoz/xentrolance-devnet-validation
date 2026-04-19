@@ -43,3 +43,5 @@ Thumbs.db
 .pnp.js
 coverage/
 .env.local
+wallet.json
+server/wallet.json
