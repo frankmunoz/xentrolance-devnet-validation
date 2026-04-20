@@ -17,6 +17,9 @@
     },
     {
       "name": "users"
+    },
+    {
+      "name": "verifyTx"
     }
   ],
   "components": {
@@ -29,6 +32,34 @@
     }
   },
   "paths": {
+    "/": {
+      "post": {
+        "tags": [
+          "verifyTx"
+        ],
+        "summary": "POST /",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/users/freelancers": {
       "get": {
         "tags": [
