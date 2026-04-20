@@ -27,3 +27,4 @@ dist-ssr
 Dockerfile
 .dockerignore
 wallet.json
+freelancer-wallet.json

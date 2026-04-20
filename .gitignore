@@ -45,3 +45,8 @@ coverage/
 .env.local
 wallet.json
 server/wallet.json
+evidence/
+server/freelancer-wallet.json
+solana-program/solana-happy-path.ts
+app/package-lock.json
+server/package-lock.json
